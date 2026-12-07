@@ -1,6 +1,6 @@
 import EventCard from './EventCard.jsx'
 
-function EventList({ events, emptyMessage = 'Нет мероприятий', onToggleFavorite }) {
+function EventList({ events, emptyMessage = 'Нет мероприятий' }) {
   if (events.length === 0) {
     return <p className="empty-state">{emptyMessage}</p>
   }
@@ -16,8 +16,6 @@ function EventList({ events, emptyMessage = 'Нет мероприятий', onT
           location={event.location}
           category={event.category}
           description={event.description}
-          isFavorite={event.isFavorite}
-          onToggleFavorite={onToggleFavorite}
         />
       ))}
     </div>
