@@ -1,5 +1,11 @@
 import { memo } from 'react'
-import { Link } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router-dom'
+import Button from '@mui/material/Button'
+import Card from '@mui/material/Card'
+import CardActions from '@mui/material/CardActions'
+import CardContent from '@mui/material/CardContent'
+import Link from '@mui/material/Link'
+import Typography from '@mui/material/Typography'
 import { formatDate } from '../utils/formatDate.js'
 
 function EventCard({
@@ -17,28 +23,41 @@ function EventCard({
     : `Добавить «${title}» в избранное`
 
   return (
-    <article className={`event-card${isFavorite ? ' event-card--favorite' : ''}`}>
-      <Link className="event-card__link" to={`/events/${id}`}>
-        <p className="event-card__category">{category}</p>
-        <h2 className="event-card__title">
-          {title}
-          {isFavorite ? <span className="event-card__badge">★ В избранном</span> : null}
-        </h2>
-        <p className="event-card__meta">
-          <span>{formatDate(date)}</span>
-          <span>{location}</span>
-        </p>
-        <p className="event-card__description">{description}</p>
-      </Link>
-      <button
-        type="button"
-        aria-pressed={isFavorite}
-        aria-label={favoriteLabel}
-        onClick={() => onToggleFavorite(id)}
-      >
-        {isFavorite ? 'Убрать из избранного' : 'В избранное'}
-      </button>
-    </article>
+    <Card
+      component="article"
+      variant="outlined"
+      sx={{ borderLeft: 4, borderLeftColor: 'primary.main' }}
+    >
+      <CardContent>
+        <Typography variant="overline" color="primary">
+          {category}
+        </Typography>
+        <Typography variant="h6" component="h2">
+          <Link component={RouterLink} to={`/events/${id}`} color="inherit" underline="hover">
+            {title}
+          </Link>
+          {isFavorite ? (
+            <Typography component="span" color="primary" sx={{ ml: 1, fontSize: '0.85rem' }}>
+              ★ В избранном
+            </Typography>
+          ) : null}
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+          {formatDate(date)} · {location}
+        </Typography>
+        <Typography sx={{ mt: 1 }}>{description}</Typography>
+      </CardContent>
+      <CardActions>
+        <Button
+          variant={isFavorite ? 'outlined' : 'contained'}
+          aria-pressed={isFavorite}
+          aria-label={favoriteLabel}
+          onClick={() => onToggleFavorite(id)}
+        >
+          {isFavorite ? 'Убрать из избранного' : 'В избранное'}
+        </Button>
+      </CardActions>
+    </Card>
   )
 }
 

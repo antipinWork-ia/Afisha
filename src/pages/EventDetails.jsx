@@ -1,5 +1,9 @@
 import { useContext } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link as RouterLink, useParams } from 'react-router-dom'
+import Button from '@mui/material/Button'
+import Link from '@mui/material/Link'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { FavoritesContext } from '../context/FavoritesContext.jsx'
 import { formatDate } from '../utils/formatDate.js'
 
@@ -10,51 +14,79 @@ function EventDetails() {
 
   if (!event) {
     return (
-      <section className="details">
-        <p className="empty-state">Мероприятие не найдено</p>
-        <Link to="/">К списку</Link>
-      </section>
+      <Stack spacing={2}>
+        <Typography>Мероприятие не найдено</Typography>
+        <Link component={RouterLink} to="/">
+          К списку
+        </Link>
+      </Stack>
     )
   }
 
+  const favoriteLabel = event.isFavorite
+    ? `Убрать «${event.title}» из избранного`
+    : `Добавить «${event.title}» в избранное`
+
   return (
-    <section className="details">
-      <Link to="/">К списку</Link>
-      <p className="event-card__category">{event.category}</p>
-      <h2>
+    <Stack component="section" spacing={2} aria-label="Карточка мероприятия">
+      <Link component={RouterLink} to="/" sx={{ alignSelf: 'flex-start' }}>
+        К списку
+      </Link>
+      <Typography variant="overline" color="primary">
+        {event.category}
+      </Typography>
+      <Typography variant="h5" component="h2">
         {event.title}
-        {event.isFavorite ? <span className="event-card__badge">★ В избранном</span> : null}
-      </h2>
-      <dl className="details__list">
+        {event.isFavorite ? ' ★ В избранном' : ''}
+      </Typography>
+      <Stack component="dl" spacing={1.5} sx={{ m: 0 }}>
         <div>
-          <dt>Номер</dt>
-          <dd>{event.id}</dd>
+          <Typography component="dt" variant="body2" color="text.secondary">
+            Номер
+          </Typography>
+          <Typography component="dd">{event.id}</Typography>
         </div>
         <div>
-          <dt>Дата</dt>
-          <dd>{formatDate(event.date)}</dd>
+          <Typography component="dt" variant="body2" color="text.secondary">
+            Дата
+          </Typography>
+          <Typography component="dd">{formatDate(event.date)}</Typography>
         </div>
         <div>
-          <dt>Место</dt>
-          <dd>{event.location}</dd>
+          <Typography component="dt" variant="body2" color="text.secondary">
+            Место
+          </Typography>
+          <Typography component="dd">{event.location}</Typography>
         </div>
         <div>
-          <dt>Категория</dt>
-          <dd>{event.category}</dd>
+          <Typography component="dt" variant="body2" color="text.secondary">
+            Категория
+          </Typography>
+          <Typography component="dd">{event.category}</Typography>
         </div>
         <div>
-          <dt>Описание</dt>
-          <dd>{event.description}</dd>
+          <Typography component="dt" variant="body2" color="text.secondary">
+            Описание
+          </Typography>
+          <Typography component="dd">{event.description}</Typography>
         </div>
         <div>
-          <dt>Избранное</dt>
-          <dd>{event.isFavorite ? 'Да' : 'Нет'}</dd>
+          <Typography component="dt" variant="body2" color="text.secondary">
+            Избранное
+          </Typography>
+          <Typography component="dd">{event.isFavorite ? 'Да' : 'Нет'}</Typography>
         </div>
-      </dl>
-      <button type="button" onClick={() => toggleFavorite(event.id)}>
+      </Stack>
+      <Button
+        variant={event.isFavorite ? 'outlined' : 'contained'}
+        aria-pressed={event.isFavorite}
+        aria-label={favoriteLabel}
+        onClick={() => toggleFavorite(event.id)}
+        sx={{ alignSelf: 'flex-start' }}
+      >
         {event.isFavorite ? 'Убрать из избранного' : 'В избранное'}
-      </button>
-    </section>
+      </Button>
+    </Stack>
   )
 }
 

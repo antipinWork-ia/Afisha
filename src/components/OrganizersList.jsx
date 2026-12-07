@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react'
+import Button from '@mui/material/Button'
+import Skeleton from '@mui/material/Skeleton'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 
 const ORGANIZERS_URL = 'https://jsonplaceholder.typicode.com/users'
 
@@ -10,9 +14,6 @@ function OrganizersList() {
 
   useEffect(() => {
     const controller = new AbortController()
-
-    setLoading(true)
-    setError('')
 
     fetch(ORGANIZERS_URL, { signal: controller.signal })
       .then((response) => {
@@ -37,28 +38,50 @@ function OrganizersList() {
   }, [requestId])
 
   return (
-    <section className="organizers">
-      <h2>Организаторы</h2>
-      {loading ? <p className="organizers__status">Загрузка...</p> : null}
+    <Stack component="section" spacing={1.5} aria-label="Организаторы" sx={{ mt: 4 }}>
+      <Typography variant="h5" component="h2">
+        Организаторы
+      </Typography>
+      {loading
+        ? [0, 1, 2, 3].map((item) => (
+            <Skeleton key={item} variant="rounded" height={64} />
+          ))
+        : null}
       {error ? (
-        <div className="organizers__error">
-          <p>{error}</p>
-          <button type="button" onClick={() => setRequestId((current) => current + 1)}>
+        <Stack spacing={1}>
+          <Typography color="error">{error}</Typography>
+          <Button
+            variant="contained"
+            sx={{ alignSelf: 'flex-start' }}
+            onClick={() => {
+              setOrganizers([])
+              setError('')
+              setLoading(true)
+              setRequestId((current) => current + 1)
+            }}
+          >
             Повторить
-          </button>
-        </div>
+          </Button>
+        </Stack>
       ) : null}
-      {!loading && !error ? (
-        <ul className="organizers__list">
-          {organizers.map((organizer) => (
-            <li key={organizer.id}>
-              <strong>{organizer.name}</strong>
-              <span>{organizer.email}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </section>
+      {!loading && !error
+        ? organizers.map((organizer) => (
+            <Stack
+              key={organizer.id}
+              direction="row"
+              spacing={2}
+              sx={{ justifyContent: 'space-between', py: 1, borderBottom: 1, borderColor: 'divider' }}
+            >
+              <Typography component="span" fontWeight={700}>
+                {organizer.name}
+              </Typography>
+              <Typography component="span" color="text.secondary">
+                {organizer.email}
+              </Typography>
+            </Stack>
+          ))
+        : null}
+    </Stack>
   )
 }
 

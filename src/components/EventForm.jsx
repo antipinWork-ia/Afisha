@@ -1,4 +1,8 @@
 import { useState } from 'react'
+import Button from '@mui/material/Button'
+import Stack from '@mui/material/Stack'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
 
 const emptyForm = {
   title: '',
@@ -48,65 +52,64 @@ function EventForm({ onAddEvent }) {
   }
 
   return (
-    <form className="event-form" onSubmit={handleSubmit} noValidate>
-      <h2>Добавить мероприятие</h2>
-      <label htmlFor="event-title">
-        Название
-        <input
-          id="event-title"
-          name="title"
-          value={form.title}
-          onChange={handleChange}
-        />
-      </label>
-      {errors.title ? <p className="field-error">{errors.title}</p> : null}
-
-      <label htmlFor="event-date">
-        Дата
-        <input
-          id="event-date"
-          name="date"
-          type="date"
-          value={form.date}
-          onChange={handleChange}
-        />
-      </label>
-      {errors.date ? <p className="field-error">{errors.date}</p> : null}
-
-      <label htmlFor="event-location">
-        Место
-        <input
-          id="event-location"
-          name="location"
-          value={form.location}
-          onChange={handleChange}
-        />
-      </label>
-      {errors.location ? <p className="field-error">{errors.location}</p> : null}
-
-      <label htmlFor="event-category">
-        Категория
-        <input
-          id="event-category"
-          name="category"
-          value={form.category}
-          onChange={handleChange}
-        />
-      </label>
-
-      <label htmlFor="event-description">
-        Описание
-        <textarea
-          id="event-description"
-          name="description"
-          rows="3"
-          value={form.description}
-          onChange={handleChange}
-        />
-      </label>
-
-      <button type="submit">Добавить</button>
-    </form>
+    <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate sx={{ mb: 3 }}>
+      <Typography variant="h5" component="h2">
+        Добавить мероприятие
+      </Typography>
+      <TextField
+        id="event-title"
+        name="title"
+        label="Название"
+        value={form.title}
+        onChange={handleChange}
+        error={Boolean(errors.title)}
+        helperText={errors.title || ' '}
+        fullWidth
+      />
+      <TextField
+        id="event-date"
+        name="date"
+        label="Дата"
+        type="date"
+        value={form.date}
+        onChange={handleChange}
+        error={Boolean(errors.date)}
+        helperText={errors.date || ' '}
+        slotProps={{ inputLabel: { shrink: true } }}
+        fullWidth
+      />
+      <TextField
+        id="event-location"
+        name="location"
+        label="Место"
+        value={form.location}
+        onChange={handleChange}
+        error={Boolean(errors.location)}
+        helperText={errors.location || ' '}
+        fullWidth
+      />
+      <TextField
+        id="event-category"
+        name="category"
+        label="Категория"
+        value={form.category}
+        onChange={handleChange}
+        fullWidth
+      />
+      <TextField
+        id="event-description"
+        name="description"
+        label="Описание"
+        value={form.description}
+        onChange={handleChange}
+        multiline
+        minRows={3}
+        fullWidth
+      />
+      <Button type="submit" variant="contained" sx={{ alignSelf: 'flex-start' }}>
+        Добавить
+      </Button>
+    </Stack>
   )
 }
 

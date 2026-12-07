@@ -1,12 +1,18 @@
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import EventCard from './EventCard.jsx'
 
 function EventList({ events, emptyMessage = 'Нет мероприятий', onToggleFavorite }) {
   if (events.length === 0) {
-    return <p className="empty-state">{emptyMessage}</p>
+    return (
+      <Typography className="empty-state" component="p">
+        {emptyMessage}
+      </Typography>
+    )
   }
 
   return (
-    <section className="event-list" aria-label="Список мероприятий">
+    <Stack component="section" spacing={2} aria-label="Список мероприятий">
       {events.map((event) => (
         <EventCard
           key={event.id}
@@ -20,7 +26,7 @@ function EventList({ events, emptyMessage = 'Нет мероприятий', onT
           onToggleFavorite={onToggleFavorite}
         />
       ))}
-    </section>
+    </Stack>
   )
 }
 

@@ -1,4 +1,5 @@
 import { useContext } from 'react'
+import Typography from '@mui/material/Typography'
 import EventList from '../components/EventList.jsx'
 import { FavoritesContext } from '../context/FavoritesContext.jsx'
 
@@ -8,9 +9,13 @@ function Favorites() {
 
   return (
     <section aria-label="Избранные мероприятия">
-      <h2>Избранные мероприятия</h2>
+      <Typography variant="h5" component="h2" gutterBottom>
+        Избранные мероприятия
+      </Typography>
       {favoriteEvents.length === 0 ? (
-        <p className="empty-state">Избранных пока нет</p>
+        <Typography className="empty-state" component="p">
+          Избранных пока нет
+        </Typography>
       ) : (
         <EventList events={favoriteEvents} onToggleFavorite={toggleFavorite} />
       )}

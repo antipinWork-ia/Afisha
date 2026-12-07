@@ -1,4 +1,7 @@
 import { useContext, useMemo, useState } from 'react'
+import Button from '@mui/material/Button'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import EventForm from '../components/EventForm.jsx'
 import EventList from '../components/EventList.jsx'
 import OrganizersList from '../components/OrganizersList.jsx'
@@ -35,35 +38,39 @@ function Home() {
 
   return (
     <section aria-label="Ближайшие мероприятия">
-      <p className="page__count">
+      <Typography color="text.secondary" sx={{ mb: 2 }}>
         Показано: {filteredEvents.length} из {events.length}
-      </p>
-      <div className="filters" role="group" aria-label="Фильтры мероприятий">
-        <button
-          type="button"
-          className={filter === 'all' ? 'is-active' : undefined}
+      </Typography>
+      <Stack
+        direction="row"
+        spacing={1}
+        useFlexGap
+        role="group"
+        aria-label="Фильтры мероприятий"
+        sx={{ mb: 3, flexWrap: 'wrap' }}
+      >
+        <Button
+          variant={filter === 'all' ? 'contained' : 'outlined'}
           onClick={() => setFilter('all')}
         >
           Все
-        </button>
-        <button
-          type="button"
-          className={filter === 'favorites' ? 'is-active' : undefined}
+        </Button>
+        <Button
+          variant={filter === 'favorites' ? 'contained' : 'outlined'}
           onClick={() => setFilter('favorites')}
         >
           Избранное
-        </button>
+        </Button>
         {categories.map((category) => (
-          <button
+          <Button
             key={category}
-            type="button"
-            className={filter === category ? 'is-active' : undefined}
+            variant={filter === category ? 'contained' : 'outlined'}
             onClick={() => setFilter(category)}
           >
             {category}
-          </button>
+          </Button>
         ))}
-      </div>
+      </Stack>
       <EventForm onAddEvent={handleAddEvent} />
       <EventList
         events={filteredEvents}
