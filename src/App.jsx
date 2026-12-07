@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { events as initialEvents } from './data/events.js'
+import EventForm from './components/EventForm.jsx'
 import EventList from './components/EventList.jsx'
+import OrganizersList from './components/OrganizersList.jsx'
 import './App.css'
 
 function App() {
@@ -13,6 +15,14 @@ function App() {
         event.id === id ? { ...event, isFavorite: !event.isFavorite } : event,
       ),
     )
+  }
+
+  function addEvent(draft) {
+    setEvents((current) => {
+      const nextId = current.reduce((maxId, event) => Math.max(maxId, event.id), 0) + 1
+      return [...current, { id: nextId, ...draft, isFavorite: false }]
+    })
+    setFilter('all')
   }
 
   const categories = [...new Set(events.map((event) => event.category))]
@@ -64,11 +74,13 @@ function App() {
         </div>
       </header>
       <main>
+        <EventForm onAddEvent={addEvent} />
         <EventList
           events={filteredEvents}
           emptyMessage={emptyMessage}
           onToggleFavorite={toggleFavorite}
         />
+        <OrganizersList />
       </main>
     </div>
   )

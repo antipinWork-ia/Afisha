@@ -118,3 +118,73 @@
   color: #526070;
   text-align: center;
 }
+
+.event-form,
+.organizers {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: #fffdf8;
+  border: 1px solid #e4dccb;
+  border-radius: 12px;
+}
+
+.event-form h2,
+.organizers h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+.event-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.event-form input,
+.event-form textarea {
+  padding: 8px 10px;
+  border: 1px solid #c4b8a2;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 400;
+}
+
+.field-error,
+.organizers__error {
+  margin: -4px 0 12px;
+  color: #9f1239;
+}
+
+.event-form button,
+.organizers__error button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #9a3412;
+  color: #fffdf8;
+  cursor: pointer;
+}
+
+.organizers__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.organizers__list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e4dccb;
+}
+
+.organizers__status {
+  margin: 0;
+  color: #526070;
+}
