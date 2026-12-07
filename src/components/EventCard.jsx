@@ -1,11 +1,20 @@
-import { useContext } from 'react'
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
-import { FavoritesContext } from '../context/FavoritesContext.jsx'
 import { formatDate } from '../utils/formatDate.js'
 
-function EventCard({ id, title, date, location, category, description }) {
-  const { events, toggleFavorite } = useContext(FavoritesContext)
-  const isFavorite = events.find((event) => event.id === id)?.isFavorite ?? false
+function EventCard({
+  id,
+  title,
+  date,
+  location,
+  category,
+  description,
+  isFavorite,
+  onToggleFavorite,
+}) {
+  const favoriteLabel = isFavorite
+    ? `Убрать «${title}» из избранного`
+    : `Добавить «${title}» в избранное`
 
   return (
     <article className={`event-card${isFavorite ? ' event-card--favorite' : ''}`}>
@@ -21,11 +30,16 @@ function EventCard({ id, title, date, location, category, description }) {
         </p>
         <p className="event-card__description">{description}</p>
       </Link>
-      <button type="button" onClick={() => toggleFavorite(id)}>
+      <button
+        type="button"
+        aria-pressed={isFavorite}
+        aria-label={favoriteLabel}
+        onClick={() => onToggleFavorite(id)}
+      >
         {isFavorite ? 'Убрать из избранного' : 'В избранное'}
       </button>
     </article>
   )
 }
 
-export default EventCard
+export default memo(EventCard)

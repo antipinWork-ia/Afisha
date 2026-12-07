@@ -1,11 +1,11 @@
-import { useContext, useState } from 'react'
+import { useContext, useMemo, useState } from 'react'
 import EventForm from '../components/EventForm.jsx'
 import EventList from '../components/EventList.jsx'
 import OrganizersList from '../components/OrganizersList.jsx'
 import { FavoritesContext } from '../context/FavoritesContext.jsx'
 
 function Home() {
-  const { events, addEvent } = useContext(FavoritesContext)
+  const { events, addEvent, toggleFavorite } = useContext(FavoritesContext)
   const [filter, setFilter] = useState('all')
 
   function handleAddEvent(draft) {
@@ -13,25 +13,32 @@ function Home() {
     setFilter('all')
   }
 
-  const categories = [...new Set(events.map((event) => event.category))]
-  const filteredEvents = events.filter((event) => {
-    if (filter === 'all') {
-      return true
-    }
-    if (filter === 'favorites') {
-      return event.isFavorite
-    }
-    return event.category === filter
-  })
+  const categories = useMemo(
+    () => [...new Set(events.map((event) => event.category))],
+    [events],
+  )
+  const filteredEvents = useMemo(
+    () =>
+      events.filter((event) => {
+        if (filter === 'all') {
+          return true
+        }
+        if (filter === 'favorites') {
+          return event.isFavorite
+        }
+        return event.category === filter
+      }),
+    [events, filter],
+  )
   const emptyMessage =
     events.length === 0 ? 'Нет мероприятий' : 'Нет мероприятий по этому фильтру'
 
   return (
-    <>
+    <section aria-label="Ближайшие мероприятия">
       <p className="page__count">
         Показано: {filteredEvents.length} из {events.length}
       </p>
-      <div className="filters">
+      <div className="filters" role="group" aria-label="Фильтры мероприятий">
         <button
           type="button"
           className={filter === 'all' ? 'is-active' : undefined}
@@ -58,9 +65,13 @@ function Home() {
         ))}
       </div>
       <EventForm onAddEvent={handleAddEvent} />
-      <EventList events={filteredEvents} emptyMessage={emptyMessage} />
+      <EventList
+        events={filteredEvents}
+        emptyMessage={emptyMessage}
+        onToggleFavorite={toggleFavorite}
+      />
       <OrganizersList />
-    </>
+    </section>
   )
 }
 

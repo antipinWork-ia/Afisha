@@ -1,12 +1,12 @@
 import EventCard from './EventCard.jsx'
 
-function EventList({ events, emptyMessage = 'Нет мероприятий' }) {
+function EventList({ events, emptyMessage = 'Нет мероприятий', onToggleFavorite }) {
   if (events.length === 0) {
     return <p className="empty-state">{emptyMessage}</p>
   }
 
   return (
-    <div className="event-list">
+    <section className="event-list" aria-label="Список мероприятий">
       {events.map((event) => (
         <EventCard
           key={event.id}
@@ -16,9 +16,11 @@ function EventList({ events, emptyMessage = 'Нет мероприятий' }) {
           location={event.location}
           category={event.category}
           description={event.description}
+          isFavorite={event.isFavorite}
+          onToggleFavorite={onToggleFavorite}
         />
       ))}
-    </div>
+    </section>
   )
 }
 
