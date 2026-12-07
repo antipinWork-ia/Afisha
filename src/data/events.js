@@ -7,6 +7,7 @@ export const events = [
     category: 'Концерт',
     description:
       'Квартет приглашённых музыкантов играет стандарты и собственные композиции. Начало в 19:00.',
+    isFavorite: false,
   },
   {
     id: 2,
@@ -16,6 +17,7 @@ export const events = [
     category: 'Выставка',
     description:
       'Фотографии вечернего города за последние десять лет. Экскурсия с автором в субботу.',
+    isFavorite: false,
   },
   {
     id: 3,
@@ -25,6 +27,7 @@ export const events = [
     category: 'Театр',
     description:
       'Камерная постановка о соседском доме. Длительность — 1 час 40 минут, один антракт.',
+    isFavorite: false,
   },
   {
     id: 4,
@@ -34,6 +37,7 @@ export const events = [
     category: 'Лекция',
     description:
       'Как города сохраняют сайты и открытые данные. После лекции — короткие вопросы из зала.',
+    isFavorite: false,
   },
   {
     id: 5,
@@ -43,6 +47,7 @@ export const events = [
     category: 'Концерт',
     description:
       'Три местных исполнителя, только живые инструменты. Вход по билету, мест ограниченно.',
+    isFavorite: false,
   },
   {
     id: 6,
@@ -52,5 +57,6 @@ export const events = [
     category: 'Выставка',
     description:
       'Офорты и линогравюры из частной коллекции. Выставка открыта ежедневно с 11:00 до 20:00.',
+    isFavorite: false,
   },
 ]

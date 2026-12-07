@@ -51,8 +51,49 @@
 }
 
 .event-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   margin: 0;
   font-size: 1.25rem;
+}
+
+.event-card__badge {
+  color: #9a3412;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.event-card button,
+.filters button {
+  border: 1px solid #c4b8a2;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c2430;
+  cursor: pointer;
+}
+
+.event-card button {
+  margin-top: 16px;
+  padding: 8px 14px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.filters button {
+  padding: 6px 12px;
+}
+
+.filters button.is-active {
+  background: #9a3412;
+  border-color: #9a3412;
+  color: #fffdf8;
 }
 
 .event-card__meta {
